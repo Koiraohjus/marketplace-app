@@ -24,6 +24,9 @@ export default function MessagesPage() {
       setMessages(data)
 
       await markMessagesAsRead()
+      window.dispatchEvent(
+      new Event('messages-read')
+    )
     }
 
     loadMessages()

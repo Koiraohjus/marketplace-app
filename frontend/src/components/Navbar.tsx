@@ -21,20 +21,33 @@ export default function Navbar({
   const navigate = useNavigate()
 
   useEffect(() => {
-  const loadUnreadCount = async () => {
-    try {
+    const loadUnreadCount = async () => {
       const data =
         await getUnreadMessageCount()
-      setUnreadCount(data)
-    } catch (error) {
-      console.error(error)
-    }
-  }
 
-  if (currentUser) {
-    loadUnreadCount()
-  }
-}, [currentUser])
+      setUnreadCount(Number(data))
+    }
+
+    if (currentUser) {
+      loadUnreadCount()
+    }
+
+    const handleMessagesRead = () => {
+      loadUnreadCount()
+    }
+
+    window.addEventListener(
+      'messages-read',
+      handleMessagesRead
+    )
+
+    return () => {
+      window.removeEventListener(
+        'messages-read',
+        handleMessagesRead
+      )
+    }
+  }, [currentUser])
 
   const handleLogout = () => {
     localStorage.removeItem('token')
@@ -42,7 +55,7 @@ export default function Navbar({
     setCurrentUser(null)
     navigate('/')
   }
-  
+
   return (
     <nav className="navbar">
       <div className="navbar-left">
