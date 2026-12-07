@@ -68,3 +68,18 @@ export const deleteListing = async (
     }
   )
 }
+
+export const getMyListings = async () => {
+  const token = localStorage.getItem('token')
+
+  const response = await axios.get(
+    'http://localhost:3001/api/listings/my-listings',
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }
+  )
+
+  return response.data
+}

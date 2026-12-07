@@ -105,3 +105,19 @@ export const deleteListing = async (
   )
   return result.rows[0]
 }
+
+export const getListingsByUserId = async (
+  userId: number
+) => {
+  const result = await pool.query(
+    `
+    SELECT *
+    FROM listings
+    WHERE user_id = $1
+    ORDER BY created_at DESC
+    `,
+    [userId]
+  )
+
+  return result.rows
+}

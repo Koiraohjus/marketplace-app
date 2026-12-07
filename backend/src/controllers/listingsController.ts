@@ -1,5 +1,8 @@
 import type { Request, Response } from 'express'
-import { getListings, addListing, getById, updateListing, deleteListing } from '../services/listingsService.js'
+import { getListings, addListing, 
+  getById, updateListing, 
+  deleteListing, getListingsByUserId } 
+  from '../services/listingsService.js'
 
 export const fetchListings =
   async (
@@ -51,9 +54,7 @@ export const editListing = async (
   if (!currentListing) {
     return res.sendStatus(404)
   }
-console.log('listing owner', currentListing.user_id)
-console.log('current user', req.user?.id)
-console.log('role', req.user?.role)
+
   if (
     currentListing.user_id !== req.user?.id &&
     req.user?.role !== 'admin'
@@ -76,7 +77,6 @@ console.log('role', req.user?.role)
   res.json(listing)
 }
 
-
 export const removeListing = async (
   req: Request,
   res: Response
@@ -95,10 +95,21 @@ export const removeListing = async (
   ) {
     return res.sendStatus(403)
   }
-
   const deletedListing = await deleteListing(
     Number(req.params.id)
   )
 
   res.json(deletedListing)
+}
+
+export const getMyListings = async (
+  req: Request,
+  res: Response
+) => {
+  const listings =
+    await getListingsByUserId(
+      req.user!.id
+    )
+
+  res.json(listings)
 }

@@ -10,6 +10,7 @@ import type { Listing } from './types/Listing'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import RegisterPage from './pages/RegisterPage'
+import MyListingsPage from './pages/MyListings'
 import './App.css'
 
 function App() {
@@ -40,6 +41,7 @@ function App() {
       <Route path="/listing/:id/edit" element={<EditListingPage onUpdated={fetchListings}/>}/>
       <Route path="/login" element={<LoginPage setCurrentUser={setCurrentUser}/>}/>
       <Route path="/register" element={<RegisterPage/>} />
+      <Route path="/my-listings" element={<MyListingsPage />}/>
     </Routes>
     </main>
     <Footer />

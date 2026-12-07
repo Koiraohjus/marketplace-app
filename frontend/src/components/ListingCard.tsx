@@ -11,27 +11,40 @@ export default function ListingCard({
 }: ListingCardProps) {
   return (
     <Link
-    to={`/listing/${listing.id}`}
-    className="listing-link">
+      to={`/listing/${listing.id}`}
+      className="listing-link"
+    >
       <div className="listing-card">
         {listing.image_url && (
-        <img
-          src={`http://localhost:3001${listing.image_url}`}
-          alt={listing.title}
-          className="listing-image"
-        />
-      )}
+          <img
+            src={`http://localhost:3001${listing.image_url}`}
+            alt={listing.title}
+            className="listing-image"
+          />
+        )}
 
         <div className="listing-content">
-          <h2>{listing.title}</h2>
+          <h2 className="listing-title">
+            {listing.title}
+          </h2>
 
-          <p>Category: {listing.category}</p>
+          <div className="listing-tags">
+            <span className="listing-tag">
+              {listing.category}
+            </span>
 
-          <p>Condition: {listing.condition}</p>
+            <span className="listing-tag">
+              {listing.condition}
+            </span>
+          </div>
 
-          <p>{listing.city}</p>
+          <p className="listing-city">
+            📍 {listing.city}
+          </p>
 
-          <h3>€{listing.price}</h3>
+          <h3 className="listing-price">
+            €{listing.price}
+          </h3>
         </div>
       </div>
     </Link>

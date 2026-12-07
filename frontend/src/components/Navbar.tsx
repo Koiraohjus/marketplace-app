@@ -37,9 +37,17 @@ export default function Navbar({
         )}
       </div>
       <div className="navbar-links">
-        <NavLink to="/">Home</NavLink>
+        <NavLink
+            to="/"
+            className={({ isActive }) =>
+              isActive ? 'active' : ''
+            }
+          >
+            Home
+          </NavLink>
         {currentUser ? (
           <>
+          <NavLink to="/my-listings"> My Listings </NavLink>
             <button
               onClick={handleLogout}
               className="logout-button"
@@ -53,7 +61,11 @@ export default function Navbar({
             <NavLink to="/register">Register</NavLink>
           </>
         )}
-      <NavLink to="/create" className="create-button">Create Listing</NavLink>
+      {currentUser && (
+        <NavLink to="/create" className="create-button">
+          Create Listing
+        </NavLink>
+      )}
       </div>
     </nav>
   )
