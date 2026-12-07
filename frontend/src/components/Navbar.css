@@ -93,3 +93,22 @@
     gap: 1rem;
   }
 }
+
+.message-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 20px;
+  height: 20px;
+
+  margin-left: 0.4rem;
+
+  border-radius: 999px;
+
+  background: #dc2626;
+  color: white;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}

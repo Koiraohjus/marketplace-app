@@ -26,3 +26,50 @@ export const createMessage = async (
 
   return result.rows[0]
 }
+
+export const getMessagesForUser = async (
+  userId: number
+) => {
+  const result = await pool.query(
+    `
+    SELECT *
+    FROM messages
+    WHERE receiver_id = $1
+      OR sender_id = $1
+    ORDER BY created_at DESC
+    `,
+    [userId]
+  )
+
+  return result.rows
+}
+
+export const getUnreadMessageCount = async (
+  userId: number
+) => {
+  const result = await pool.query(
+    `
+    SELECT COUNT(*) AS count
+    FROM messages
+    WHERE receiver_id = $1
+      AND is_read = false
+    `,
+    [userId]
+  )
+
+  return result.rows[0].count
+}
+
+export const markMessagesAsRead = async (
+  userId: number
+) => {
+  await pool.query(
+    `
+    UPDATE messages
+    SET is_read = true
+    WHERE receiver_id = $1
+      AND is_read = false
+    `,
+    [userId]
+  )
+}

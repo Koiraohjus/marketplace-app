@@ -19,15 +19,17 @@ export default function MyListingsPage() {
   }, [])
 
   return (
-    <div>
+    <div className="page-container">
       <h1>My Listings</h1>
 
-      {listings.map(listing => (
-        <ListingCard
-          key={listing.id}
-          listing={listing}
-        />
-      ))}
+      <div className="listings-grid">
+        {listings.map(listing => (
+          <ListingCard
+            key={listing.id}
+            listing={listing}
+          />
+        ))}
+      </div>
     </div>
   )
 }

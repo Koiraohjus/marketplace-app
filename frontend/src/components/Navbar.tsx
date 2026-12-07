@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { getUnreadMessageCount } from '../services/messageService'
 import type { User } from '../types/User'
 import './Navbar.css'
 
@@ -14,7 +16,25 @@ export default function Navbar({
   currentUser,
   setCurrentUser
 }: NavbarProps) {
+  const [unreadCount, setUnreadCount] = useState(0)
+
   const navigate = useNavigate()
+
+  useEffect(() => {
+  const loadUnreadCount = async () => {
+    try {
+      const data =
+        await getUnreadMessageCount()
+      setUnreadCount(data)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  if (currentUser) {
+    loadUnreadCount()
+  }
+}, [currentUser])
 
   const handleLogout = () => {
     localStorage.removeItem('token')
@@ -40,18 +60,23 @@ export default function Navbar({
         <NavLink
             to="/"
             className={({ isActive }) =>
-              isActive ? 'active' : ''
-            }
-          >
+            isActive ? 'active' : ''
+            }>
             Home
           </NavLink>
         {currentUser ? (
           <>
           <NavLink to="/my-listings"> My Listings </NavLink>
+          <NavLink to="/messages">Messages
+              {unreadCount > 0 && (
+                <span className="message-badge">
+                  {unreadCount}
+                </span>
+              )}
+            </NavLink>
             <button
               onClick={handleLogout}
-              className="logout-button"
-            >
+              className="logout-button">
               Logout
             </button>
           </>

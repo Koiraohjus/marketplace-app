@@ -12,9 +12,10 @@ export default function ListingsPage({
 }: ListingsPageProps) {
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
+  const [sortBy, setSortBy] = useState('newest')
 
   const filteredListings = listings.filter(listing => {
-    const query = search.toLowerCase()
+    const query = search.toLowerCase()  
 
     const matchesSearch =
       listing.title.toLowerCase().includes(query) ||
@@ -27,6 +28,18 @@ export default function ListingsPage({
       listing.category === selectedCategory
 
     return matchesSearch && matchesCategory
+  })
+  const sortedListings =
+  [...filteredListings].sort((a, b) => {
+    if (sortBy === 'price-asc') {
+      return a.price - b.price
+    }
+
+    if (sortBy === 'price-desc') {
+      return b.price - a.price
+    }
+
+    return b.id - a.id
   })
   return (
     <div className="page-container">
@@ -51,10 +64,24 @@ export default function ListingsPage({
           <option value="Sports">Sports</option>
           <option value="Clothing">Clothing</option>
         </select>
-        <select className="sort-select">
-          <option value="newest">Newest</option>
-          <option value="price-asc">Price ↑</option>
-          <option value="price-desc">Price ↓</option>
+        <select
+          className="sort-select"
+          value={sortBy}
+          onChange={e =>
+            setSortBy(e.target.value)
+          }
+        >
+          <option value="newest">
+            Newest
+          </option>
+
+          <option value="price-asc">
+            Price ↑
+          </option>
+
+          <option value="price-desc">
+            Price ↓
+          </option>
         </select>
       </div>
       <div className="listings-grid">
@@ -64,7 +91,7 @@ export default function ListingsPage({
             <p>Try another search term.</p>
           </div>
         ) : (
-          filteredListings.map(listing => (
+          sortedListings.map(listing => (
             <ListingCard
               key={listing.id}
               listing={listing}

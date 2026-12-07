@@ -11,6 +11,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import RegisterPage from './pages/RegisterPage'
 import MyListingsPage from './pages/MyListings'
+import MessagesPage from './pages/MessagesPage'
 import './App.css'
 
 function App() {
@@ -42,6 +43,8 @@ function App() {
       <Route path="/login" element={<LoginPage setCurrentUser={setCurrentUser}/>}/>
       <Route path="/register" element={<RegisterPage/>} />
       <Route path="/my-listings" element={<MyListingsPage />}/>
+      <Route path="/messages" element={<MessagesPage />}
+/>
     </Routes>
     </main>
     <Footer />
