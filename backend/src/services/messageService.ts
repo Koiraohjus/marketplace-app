@@ -32,11 +32,18 @@ export const getMessagesForUser = async (
 ) => {
   const result = await pool.query(
     `
-    SELECT *
-    FROM messages
-    WHERE receiver_id = $1
-      OR sender_id = $1
-    ORDER BY created_at DESC
+    SELECT
+      m.*,
+      u.username AS sender_name,
+      l.title AS listing_title
+    FROM messages m
+    JOIN users u
+      ON u.id = m.sender_id
+    JOIN listings l
+      ON l.id = m.listing_id
+    WHERE m.receiver_id = $1
+       OR m.sender_id = $1
+    ORDER BY m.created_at DESC
     `,
     [userId]
   )

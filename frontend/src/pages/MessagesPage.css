@@ -32,13 +32,69 @@
 }
 
 .message-text {
-  font-size: 1rem;
   margin: 0;
+  line-height: 1.6;
+}
+.message-date {
+  margin-top: 1rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
 }
 
-.message-date {
-  margin-top: 0.75rem;
+.message-listing {
+  margin: 0 0 0.5rem 0;
+  color: #111827;
+  font-size: 1.2rem;
+}
 
+.message-sender {
+  margin: 0 0 1rem 0;
   color: #6b7280;
   font-size: 0.9rem;
+}
+
+.reply-button {
+  margin-top: 1rem;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #2563eb;
+  color: white;
+
+  padding: 0.6rem 1rem;
+
+  cursor: pointer;
+}
+
+.reply-form {
+  margin-top: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reply-form textarea {
+  min-height: 100px;
+
+  padding: 1rem;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.send-reply-button {
+  width: fit-content;
+
+  border: none;
+
+  padding: 0.75rem 1.25rem;
+
+  border-radius: 8px;
+
+  background: #16a34a;
+  color: white;
+
+  cursor: pointer;
 }

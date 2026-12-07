@@ -6,10 +6,17 @@ export const sendMessage = async (
   res: Response
 ) => {
 
+  if (req.user!.id === req.body.receiver_id) {
+    return res.status(400).json({
+      error: 'Cannot send messages to yourself'
+    })
+  }
+
   const message = await createMessage(
     req.body,
     req.user!.id
   )
+
   res.status(201).json(message)
 }
 
